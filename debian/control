@@ -1,0 +1,18 @@
+Source: pkgsync-manager
+Section: admin
+Priority: optional
+Maintainer: AlgoDeLinux <algodelinux@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), python3, python3-flask
+Standards-Version: 4.6.2
+Homepage: https://github.com/algodelinux/pkgsync-manager
+Rules-Requires-Root: no
+
+Package: pkgsync-manager
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-flask, gunicorn, pkgsync, python3-psutil, python3-gi, gir1.2-gtk-3.0, gir1.2-notify-0.7, gir1.2-ayatanaappindicator3-0.1 | gir1.2-appindicator3-0.1
+Description: interfaz web y indicador para administrar PkgSync
+ PkgSync Manager permite ejecutar PkgSync, consultar registros y editar
+ las listas de paquetes desde una interfaz web local.
+ .
+ El servicio escucha en 127.0.0.1:5000. Se debe usar un proxy inverso
+ con TLS para exponerlo a otros equipos.

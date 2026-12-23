@@ -1,0 +1,7 @@
+pkgsync-manager (2.23-1~noble1) noble; urgency=medium
+
+  * Review and harden web configuration endpoints.
+  * Add secure initial user provisioning and a loopback-only service.
+  * Add Debian packaging for Ubuntu 24.04 LTS.
+
+ -- AlgoDeLinux <algodelinux@users.noreply.github.com>  Wed, 23 Dec 2026 08:16:01 +0000
