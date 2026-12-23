@@ -1,0 +1,1 @@
+rm_conffile /etc/systemd/system/pkgsync-manager.service 2.24~ pkgsync-manager

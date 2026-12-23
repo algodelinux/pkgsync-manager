@@ -1,0 +1,15 @@
+Source: pkgsync-manager
+Section: admin
+Priority: optional
+Maintainer: Esteban M. Navas Martín <algodelinux@gmail.com>
+Build-Depends: debhelper-compat (= 13), python3, python3-flask
+Standards-Version: 4.6.2
+Homepage: https://github.com/algodelinux/pkgsync-manager
+Rules-Requires-Root: no
+
+Package: pkgsync-manager
+Architecture: all
+Depends: ${misc:Depends}, python3, gunicorn (>= 20.1.0-6ubuntu0.1), openssl, python3-flask, pkgsync (>= 3.25~), xdg-utils
+Description: Interfaz web de gestión para PkgSync
+ Herramienta web basada en Python, Flask y Gunicorn para administrar
+ las listas y ejecuciones de PkgSync.

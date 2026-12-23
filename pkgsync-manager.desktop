@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PkgSync Manager
+Comment=Abre la interfaz web de PkgSync en el navegador predeterminado
+Exec=pkgsync-manager-desktop
+Icon=system-software-install
+Terminal=false
+Categories=System;Settings;
+Keywords=pkgsync;package;sync;gui;web;

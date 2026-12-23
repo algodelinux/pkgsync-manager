@@ -1,0 +1,18 @@
+pkgsync-manager (2.24~noble1) noble; urgency=high
+
+  * Preserve the PkgSync 2.23 actions and layout published in the PPA.
+  * Fix arbitrary file read, write and delete path traversal
+    vulnerabilities.
+  * Replace fixed secrets and default credentials with random persistent
+    values.
+  * Migrate installations still using the legacy default administrator
+    password.
+  * Harden log access, backups, session cookies and streamed command
+    cleanup.
+  * Fix AppIndicator compatibility and notification callbacks in the source
+    tree.
+  * Add regression tests and complete debhelper packaging with TLS
+    initialization.
+  * Require the official Gunicorn SSL fix on noble and keep jammy compatible.
+
+ -- Esteban M. Navas Martín <algodelinux@gmail.com>  Wed, 23 Dec 2026 06:58:09 +0000

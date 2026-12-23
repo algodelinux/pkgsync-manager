@@ -1,0 +1,41 @@
+#!/bin/sh
+set -e
+
+CERT=/etc/ssl/certs/pkgsync-manager-selfsigned.crt
+KEY=/etc/ssl/private/pkgsync-manager-selfsigned.key
+
+case "$1" in
+    configure)
+        install -d -m 0755 /etc/pkgsync /var/log/pkgsync
+        if [ ! -s "$CERT" ] && [ ! -s "$KEY" ]; then
+            install -d -m 0755 /etc/ssl/certs
+            install -d -m 0710 /etc/ssl/private
+            tmp_cert=$(mktemp /etc/ssl/certs/.pkgsync-manager.XXXXXX)
+            tmp_key=$(mktemp /etc/ssl/private/.pkgsync-manager.XXXXXX)
+            trap 'rm -f "$tmp_cert" "$tmp_key"' 0 1 2 15
+            host=$(hostname -f 2>/dev/null || hostname)
+            case "$host" in
+                *:*) san="IP:$host" ;;
+                *[!0-9.]*) san="DNS:$host" ;;
+                *) san="IP:$host" ;;
+            esac
+            openssl req -x509 -newkey rsa:2048 -sha256 -days 3650 -nodes \
+                -subj "/CN=$host" -addext "subjectAltName=$san" \
+                -keyout "$tmp_key" -out "$tmp_cert" >/dev/null 2>&1
+            chmod 0644 "$tmp_cert"
+            chmod 0600 "$tmp_key"
+            mv "$tmp_cert" "$CERT"
+            mv "$tmp_key" "$KEY"
+            trap - 0 1 2 15
+        elif [ ! -s "$CERT" ] || [ ! -s "$KEY" ]; then
+            echo "pkgsync-manager: deben existir el certificado y la clave TLS" >&2
+            exit 1
+        fi
+        python3 /usr/share/pkgsync-manager/app.py --init
+        if [ -f /etc/pkgsync/initial-password ]; then
+            echo "pkgsync-manager: consulta la contraseña inicial con: sudo cat /etc/pkgsync/initial-password"
+        fi
+        ;;
+esac
+
+#DEBHELPER#

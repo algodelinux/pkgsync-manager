@@ -1,0 +1,18 @@
+[Unit]
+Description=PkgSync Manager web interface
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/usr/share/pkgsync-manager
+Environment=PKGSYNC_SECURE_COOKIES=1
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/gunicorn --workers 2 --threads 4 --timeout 600 --bind 0.0.0.0:5000 --keyfile /etc/ssl/private/pkgsync-manager-selfsigned.key --certfile /etc/ssl/certs/pkgsync-manager-selfsigned.crt wsgi:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
