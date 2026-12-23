@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+
+export PYTHONDONTWRITEBYTECODE=1
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -D -m 0644 app.py debian/pkgsync-manager/usr/lib/pkgsync-manager/app.py
+	install -D -m 0644 wsgi.py debian/pkgsync-manager/usr/lib/pkgsync-manager/wsgi.py
+	install -D -m 0644 index.html debian/pkgsync-manager/usr/lib/pkgsync-manager/index.html
+	install -D -m 0755 pkgsync_appindicator.py debian/pkgsync-manager/usr/bin/pkgsync-manager-indicator
+	install -D -m 0755 pkgsync_manager_set_password.py debian/pkgsync-manager/usr/sbin/pkgsync-manager-set-password
+	install -D -m 0644 pkgsync-manager.service debian/pkgsync-manager/usr/lib/systemd/system/pkgsync-manager.service
+	install -D -m 0644 debian/pkgsync.default debian/pkgsync-manager/etc/default/pkgsync
+	install -D -m 0644 "Manual de Usuario - PkgSync Manager v2.23.pdf" "debian/pkgsync-manager/usr/share/doc/pkgsync-manager/Manual de Usuario - PkgSync Manager v2.23.pdf"
+
+override_dh_auto_test:
+	/usr/bin/python3 -m unittest discover -s tests -v

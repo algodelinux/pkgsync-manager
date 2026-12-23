@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: pkgsync-manager
+Source: https://github.com/algodelinux/pkgsync-manager
+
+Files: *
+Copyright: 2026 AlgoDeLinux
+License: other
+ No explicit upstream license was supplied with the source code.
+ This packaging does not grant any additional license.

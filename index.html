@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PkgSync Manager & Web GUI v2.21 Gunicorn Edition</title>
+  <title>PkgSync Manager & Web GUI v2.23</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -26,7 +26,7 @@
         </div>
         <div>
           <h1 class="font-bold text-lg text-slate-100 flex items-center gap-2">
-            PkgSync Manager <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">v2.21 Gunicorn WSGI</span>
+            PkgSync Manager <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">v2.23</span>
           </h1>
           <p class="text-xs text-slate-400 flex items-center gap-3">
             <span><i class="fa-regular fa-file-code text-cyan-400"></i> /etc/default/pkgsync</span>
@@ -923,9 +923,12 @@
       tree.innerHTML = '';
 
       const paths = Object.keys(virtualFiles).filter(p => !p.endsWith('.all') && !p.endsWith('users.json')).sort();
-      
+
       if (paths.length === 0) {
-        tree.innerHTML = '<p class="text-slate-500">No hay archivos para mostrar.</p>';
+        const empty = document.createElement('p');
+        empty.className = 'text-slate-500';
+        empty.textContent = 'No hay archivos para mostrar.';
+        tree.appendChild(empty);
         return;
       }
 
@@ -933,21 +936,34 @@
         const item = document.createElement('div');
         const isActive = path === currentEditingFilePath;
         item.className = `p-2 rounded cursor-pointer transition flex items-center justify-between ${isActive ? 'bg-cyan-950 border border-cyan-800 text-cyan-300 font-medium' : 'hover:bg-slate-800 text-slate-300'}`;
-        
-        let icon = 'fa-file-code text-cyan-400';
-        if (path.includes('.d/')) icon = 'fa-puzzle-piece text-purple-400';
-        else if (path.includes('.ies')) icon = 'fa-graduation-cap text-amber-400';
-        else if (isDeletable(path)) icon = 'fa-file-lines text-fuchsia-400';
 
-        const deletable = isDeletable(path);
+        let iconName = 'fa-file-code text-cyan-400';
+        if (path.includes('.d/')) iconName = 'fa-puzzle-piece text-purple-400';
+        else if (path.includes('.ies')) iconName = 'fa-graduation-cap text-amber-400';
+        else if (isDeletable(path)) iconName = 'fa-file-lines text-fuchsia-400';
 
-        item.innerHTML = `
-          <div class="flex items-center gap-2 overflow-hidden truncate" onclick="selectFileForEditing('${path}')">
-            <i class="fa-solid ${icon}"></i>
-            <span class="truncate">${path}</span>
-          </div>
-          ${deletable ? `<button onclick="deleteFragmentFile('${path}')" title="Eliminar fichero" class="text-rose-400 hover:text-rose-300 text-xs px-1"><i class="fa-solid fa-trash"></i></button>` : ''}
-        `;
+        const select = document.createElement('div');
+        select.className = 'flex items-center gap-2 overflow-hidden truncate';
+        select.addEventListener('click', () => selectFileForEditing(path));
+        const icon = document.createElement('i');
+        icon.className = `fa-solid ${iconName}`;
+        const label = document.createElement('span');
+        label.className = 'truncate';
+        label.textContent = path;
+        select.append(icon, label);
+        item.appendChild(select);
+
+        if (isDeletable(path)) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.title = 'Eliminar fichero';
+          button.className = 'text-rose-400 hover:text-rose-300 text-xs px-1';
+          button.addEventListener('click', () => deleteFragmentFile(path));
+          const trashIcon = document.createElement('i');
+          trashIcon.className = 'fa-solid fa-trash';
+          button.appendChild(trashIcon);
+          item.appendChild(button);
+        }
         tree.appendChild(item);
       });
     }
@@ -1053,8 +1069,8 @@
     async function createFragmentFile() {
       const dir = document.getElementById('newFragDir').value;
       const name = document.getElementById('newFragName').value.trim();
-      if (!name) {
-        alert('Introduce un nombre válido para el fichero fragmento.');
+      if (!/^[A-Za-z0-9][A-Za-z0-9_.+-]*$/.test(name)) {
+        alert('Introduce un nombre válido, sin rutas ni caracteres especiales.');
         return;
       }
       if (name.endsWith('.all') || name === 'users.json') {
@@ -1072,6 +1088,11 @@
           });
           if (res.status === 401) {
             window.location.href = '/login';
+            return;
+          }
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            alert(data.error || 'Error creando el fichero.');
             return;
           }
           await loadFilesFromBackend();

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        install -d -m 0700 /etc/pkgsync
+        install -d -m 0755 /var/log/pkgsync
+        if [ -f /etc/pkgsync/users.json ]; then
+            chmod 0600 /etc/pkgsync/users.json
+        fi
+        if [ -f /etc/pkgsync/.secret_key ]; then
+            chmod 0600 /etc/pkgsync/.secret_key
+        fi
+        ;;
+esac
+
+#DEBHELPER#

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    purge)
+        rm -f /etc/pkgsync/users.json /etc/pkgsync/users.json.lock
+        rm -f /etc/pkgsync/.secret_key /etc/pkgsync/.secret_key.lock
+        ;;
+esac
+
+#DEBHELPER#

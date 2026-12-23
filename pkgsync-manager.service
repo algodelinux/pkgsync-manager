@@ -1,14 +1,15 @@
 [Unit]
-Description=PkgSync Web GUI Gunicorn Service
+Description=PkgSync Manager Web GUI
 After=network.target
 
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/opt/pkgsync-manager
-# OJO: Cambia la ruta de gunicorn en ExecStart si es diferente en tu sistema.
-# Usamos 3 workers (procesos independientes) escuchando en 0.0.0.0:5000
-ExecStart=/usr/bin/gunicorn --workers 3 --bind 0.0.0.0:5000 --keyfile /etc/ssl/private/pkgsync-manager-selfsigned.key --certfile /etc/ssl/certs/pkgsync-manager-selfsigned.crt wsgi:app
+Group=root
+WorkingDirectory=/usr/lib/pkgsync-manager
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/gunicorn --workers 3 --bind 127.0.0.1:5000 --chdir /usr/lib/pkgsync-manager wsgi:app
 Restart=always
 RestartSec=5
 
