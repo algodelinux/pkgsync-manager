@@ -67,6 +67,14 @@ class PkgSyncAppTestCase(unittest.TestCase):
         response = self.client.post('/login', data={'username': 'admin', 'password': 'correct-password'})
         self.assertEqual(response.status_code, 302)
 
+    def test_login_preserves_password_whitespace(self):
+        password = '  spaced-password  '
+        self.module.save_users({'admin': self.module.generate_password_hash(password)})
+        response = self.client.post('/login', data={'username': 'admin', 'password': password})
+        self.assertEqual(response.status_code, 302)
+        with self.client.session_transaction() as session:
+            self.assertTrue(session['logged_in'])
+
     def test_source_files_are_not_public_and_index_requires_login(self):
         self.assertEqual(self.client.get('/app.py').status_code, 404)
         self.assertEqual(self.client.get('/').status_code, 302)
