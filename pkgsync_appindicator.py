@@ -6,15 +6,21 @@ from datetime import datetime
 from threading import Thread
 
 gi.require_version('Gtk', '3.0')
-gi.require_version('AppIndicator3', '0.1')
 gi.require_version('Notify', '0.7')
 
-from gi.repository import Gtk, AppIndicator3, GLib, Notify
+from gi.repository import Gtk, GLib, Notify
+
+try:
+    gi.require_version('AppIndicator3', '0.1')
+    from gi.repository import AppIndicator3
+except (ImportError, ValueError):
+    gi.require_version('AyatanaAppIndicator3', '0.1')
+    from gi.repository import AyatanaAppIndicator3 as AppIndicator3
 
 APP_ID = 'pkgsync_indicator'
 
 ICON_RUNNING = "emblem-synchronizing"
-PKGSYNC_PATH = "/usr/local/sbin/pkgsync"
+PKGSYNC_PATHS = ('/usr/sbin/pkgsync', '/usr/local/sbin/pkgsync', '/usr/bin/pkgsync', '/usr/local/bin/pkgsync')
 
 
 class PkgSyncIndicator:
@@ -68,9 +74,9 @@ class PkgSyncIndicator:
         for proc in psutil.process_iter(attrs=['exe', 'cmdline', 'name', 'create_time']):
             try:
                 exe = proc.info.get('exe') or ""
-                cmdline = " ".join(proc.info.get('cmdline', []))
-                name = proc.info.get('name', "")
-                if PKGSYNC_PATH in exe or PKGSYNC_PATH in cmdline or name == "pkgsync":
+                cmdline = proc.info.get('cmdline') or []
+                name = proc.info.get('name') or ""
+                if name == "pkgsync" or exe in PKGSYNC_PATHS or any(arg in PKGSYNC_PATHS for arg in cmdline):
                     return proc
             except (psutil.NoSuchProcess, psutil.AccessDenied):
                 continue
@@ -95,17 +101,8 @@ class PkgSyncIndicator:
                 self.label_update_id = GLib.timeout_add_seconds(1, self.update_label)
 
         elif not running and self.was_running:
-            # Notificación de finalización
-            notif = Notify.Notification.new(
-                "Actualización completada",
-                "Las actualizaciones de paquetes han finalizado correctamente.",
-                ICON_RUNNING
-            )
-            notif.set_urgency(Notify.Urgency.CRITICAL)
-            notif.show()
-            # Desaparece automáticamente tras 5 segundos
-            GLib.timeout_add_seconds(5, lambda: (notif.close(), False))
-            self.notification_shown = False  # Reiniciar para la siguiente sincronización
+            GLib.idle_add(self.show_finished_notification)
+            self.notification_shown = False
 
         self.was_running = running
         GLib.idle_add(self.set_status, running, self.pkgsync_start)
@@ -135,11 +132,26 @@ class PkgSyncIndicator:
         self.item_status.set_label(f"Estado: {'activo' if running else 'detenido'}")
         self.item_start.set_label(f"Inicio: {start_time.strftime('%H:%M:%S') if start_time else '-'}")
         self.item_duration.set_label(f"Duración: {self.last_duration}")
-        self.indicator.set_title(tooltip)
+        if hasattr(self.indicator, 'set_title'):
+            self.indicator.set_title(tooltip)
+        return False
+
+    def close_notification(self, notif):
+        notif.close()
+        return False
+
+    def show_finished_notification(self):
+        notif = Notify.Notification.new(
+            "Actualización completada",
+            "Las actualizaciones de paquetes han finalizado.",
+            ICON_RUNNING
+        )
+        notif.set_urgency(Notify.Urgency.CRITICAL)
+        notif.show()
+        GLib.timeout_add_seconds(5, self.close_notification, notif)
         return False
 
     def show_running_notification_once(self):
-        """Muestra la notificación inicial durante 10 segundos y no se repite"""
         message = (
             "Sincronización de pkgsync en curso.\n"
             "Por favor, no apague el equipo mientras se están realizando actualizaciones."
@@ -151,8 +163,7 @@ class PkgSyncIndicator:
         )
         notif.set_urgency(Notify.Urgency.CRITICAL)
         notif.show()
-        # Cerrar automáticamente tras 10 segundos
-        GLib.timeout_add_seconds(10, lambda: (notif.close(), False))
+        GLib.timeout_add_seconds(10, self.close_notification, notif)
         return False
 
     def update_label(self):
@@ -167,10 +178,7 @@ class PkgSyncIndicator:
     def quit(self, _):
         self.running = False
         if self.label_update_id:
-            try:
-                GLib.source_remove(self.label_update_id)
-            except Exception:
-                pass
+            GLib.source_remove(self.label_update_id)
             self.label_update_id = None
         Notify.uninit()
         Gtk.main_quit()

@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = purge ]; then
+    if [ -d /usr/share/pkgsync-manager/__pycache__ ]; then
+        rm -f /usr/share/pkgsync-manager/__pycache__/*.pyc
+        rmdir /usr/share/pkgsync-manager/__pycache__ 2>/dev/null || true
+    fi
+    rmdir /usr/share/pkgsync-manager 2>/dev/null || true
+    rm -f /etc/ssl/certs/pkgsync-manager-selfsigned.crt
+    rm -f /etc/ssl/private/pkgsync-manager-selfsigned.key
+    rm -f /etc/pkgsync/users.json
+    rm -f /etc/pkgsync/secret_key
+    rm -f /etc/pkgsync/initial-password
+    rm -f /etc/pkgsync/.init.lock
+    rm -f /etc/pkgsync/.users-* /etc/pkgsync/.private-* /etc/pkgsync/.secret-*
+fi
+
+#DEBHELPER#

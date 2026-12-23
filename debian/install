@@ -1,0 +1,5 @@
+app.py usr/share/pkgsync-manager
+index.html usr/share/pkgsync-manager
+wsgi.py usr/share/pkgsync-manager
+pkgsync-manager.desktop usr/share/applications
+pkgsync-manager-desktop usr/bin

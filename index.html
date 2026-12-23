@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PkgSync Manager & Web GUI v2.21 Gunicorn Edition</title>
+  <title>PkgSync Manager v2.24</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -26,7 +26,7 @@
         </div>
         <div>
           <h1 class="font-bold text-lg text-slate-100 flex items-center gap-2">
-            PkgSync Manager <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">v2.21 Gunicorn WSGI</span>
+            PkgSync Manager <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">v2.24</span>
           </h1>
           <p class="text-xs text-slate-400 flex items-center gap-3">
             <span><i class="fa-regular fa-file-code text-cyan-400"></i> /etc/default/pkgsync</span>
@@ -81,126 +81,163 @@
 
     <!-- TAB 1: ACTIONS AND EXECUTION -->
     <div id="tab-actions" class="tab-content space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        
+
+      <!-- Distribución ajustada a 5 columnas en escritorio (2 filas de 5) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+
         <!-- Action Cards -->
-        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 hover:border-slate-700 transition flex flex-col justify-between">
+        <!-- 1. MustHave -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-3.5 hover:border-slate-700 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono bg-cyan-950 text-cyan-400 px-2 py-1 rounded border border-cyan-800/50">pkgsync -tmusthave</span>
-              <i class="fa-solid fa-list-check text-cyan-400 text-lg"></i>
+              <span class="text-[11px] font-mono bg-cyan-950 text-cyan-400 px-1.5 py-0.5 rounded border border-cyan-800/50">pkgsync -tmusthave</span>
+              <i class="fa-solid fa-list-check text-cyan-400 text-base"></i>
             </div>
-            <h3 class="font-bold text-slate-100">Chequear MustHave</h3>
-            <p class="text-xs text-slate-400 mt-1">Verifica paquetes indispensables definidos en musthave, musthave.ies y fragmentos musthave.d/.</p>
+            <h3 class="font-bold text-sm text-slate-100">Chequear MustHave</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Verifica paquetes indispensables definidos en musthave y sus fragmentos.</p>
           </div>
-          <button onclick="executePkgSync('-tmusthave')" class="btn-exec mt-4 w-full py-2 px-3 bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition shadow">
-            <i class="fa-solid fa-play"></i> Testear MustHave
+          <button onclick="executePkgSync('-tmusthave')" class="btn-exec mt-3 w-full py-2 px-2 bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition shadow">
+            <i class="fa-solid fa-play text-[10px]"></i> Test MustHave
           </button>
         </div>
 
-        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 hover:border-slate-700 transition flex flex-col justify-between">
+        <!-- 2. MayHave -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-3.5 hover:border-slate-700 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono bg-indigo-950 text-indigo-400 px-2 py-1 rounded border border-indigo-800/50">pkgsync -tmayhave</span>
-              <i class="fa-solid fa-circle-question text-indigo-400 text-lg"></i>
+              <span class="text-[11px] font-mono bg-indigo-950 text-indigo-400 px-1.5 py-0.5 rounded border border-indigo-800/50">pkgsync -tmayhave</span>
+              <i class="fa-solid fa-circle-question text-indigo-400 text-base"></i>
             </div>
-            <h3 class="font-bold text-slate-100">Chequear MayHave</h3>
-            <p class="text-xs text-slate-400 mt-1">Verifica paquetes opcionales/permitidos en el sistema según mayhave, mayhave.ies y mayhave.d/.</p>
+            <h3 class="font-bold text-sm text-slate-100">Chequear MayHave</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Verifica paquetes opcionales/permitidos en el sistema según mayhave.</p>
           </div>
-          <button onclick="executePkgSync('-tmayhave')" class="btn-exec mt-4 w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition shadow">
-            <i class="fa-solid fa-play"></i> Testear MayHave
+          <button onclick="executePkgSync('-tmayhave')" class="btn-exec mt-3 w-full py-2 px-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition shadow">
+            <i class="fa-solid fa-play text-[10px]"></i> Test MayHave
           </button>
         </div>
 
-        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 hover:border-slate-700 transition flex flex-col justify-between">
+        <!-- 3. MayNotHave -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-3.5 hover:border-slate-700 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono bg-amber-950 text-amber-400 px-2 py-1 rounded border border-amber-800/50">pkgsync -tmaynothave</span>
-              <i class="fa-solid fa-ban text-amber-400 text-lg"></i>
+              <span class="text-[11px] font-mono bg-amber-950 text-amber-400 px-1.5 py-0.5 rounded border border-amber-800/50">pkgsync -tmaynothave</span>
+              <i class="fa-solid fa-ban text-amber-400 text-base"></i>
             </div>
-            <h3 class="font-bold text-slate-100">Chequear MayNotHave</h3>
-            <p class="text-xs text-slate-400 mt-1">Comprueba paquetes explícitamente prohibidos o a desinstalar definidos en maynothave.</p>
+            <h3 class="font-bold text-sm text-slate-100">Chequear MayNotHave</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Comprueba paquetes explícitamente prohibidos o a desinstalar.</p>
           </div>
-          <button onclick="executePkgSync('-tmaynothave')" class="btn-exec mt-4 w-full py-2 px-3 bg-amber-600 hover:bg-amber-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition shadow">
-            <i class="fa-solid fa-play"></i> Testear MayNotHave
+          <button onclick="executePkgSync('-tmaynothave')" class="btn-exec mt-3 w-full py-2 px-2 bg-amber-600 hover:bg-amber-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition shadow">
+            <i class="fa-solid fa-play text-[10px]"></i> Test MayNotHave
           </button>
         </div>
 
-        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 hover:border-slate-700 transition flex flex-col justify-between">
+        <!-- 4. Test Completo (-t) -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-3.5 hover:border-slate-700 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono bg-emerald-950 text-emerald-400 px-2 py-1 rounded border border-emerald-800/50">pkgsync -t</span>
-              <i class="fa-solid fa-cubes text-emerald-400 text-lg"></i>
+              <span class="text-[11px] font-mono bg-emerald-950 text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-800/50">pkgsync -t</span>
+              <i class="fa-solid fa-cubes text-emerald-400 text-base"></i>
             </div>
-            <h3 class="font-bold text-slate-100">Chequear Todos los Ficheros</h3>
-            <p class="text-xs text-slate-400 mt-1">Ejecuta la prueba global combinando musthave, mayhave y maynothave en una sola pasada.</p>
+            <h3 class="font-bold text-sm text-slate-100">Test Completo</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Ejecuta la prueba global combinando musthave, mayhave y maynothave.</p>
           </div>
-          <button onclick="executePkgSync('-t')" class="btn-exec mt-4 w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition shadow">
-            <i class="fa-solid fa-layer-group"></i> Test Completo (-t)
+          <button onclick="executePkgSync('-t')" class="btn-exec mt-3 w-full py-2 px-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition shadow">
+            <i class="fa-solid fa-layer-group text-[10px]"></i> Test Completo (-t)
           </button>
         </div>
 
-        <!-- SIMULACIÓN CON PUPPET (-s) -->
-        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 hover:border-slate-700 transition flex flex-col justify-between">
+        <!-- 5. Crear Base (-b) -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-3.5 hover:border-slate-700 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono bg-purple-950 text-purple-400 px-2 py-1 rounded border border-purple-800/50">pkgsync -s</span>
-              <i class="fa-solid fa-flask text-purple-400 text-lg"></i>
+              <span class="text-[11px] font-mono bg-teal-950 text-teal-400 px-1.5 py-0.5 rounded border border-teal-800/50">pkgsync -b</span>
+              <i class="fa-solid fa-file-circle-plus text-teal-400 text-base"></i>
             </div>
-            <h3 class="font-bold text-slate-100">Simulación (con Puppet)</h3>
-            <p class="text-xs text-slate-400 mt-1">Sincroniza previamente mediante Puppet y simula las modificaciones sin alterar el sistema.</p>
+            <h3 class="font-bold text-sm text-slate-100">Crear Base (-b)</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Crea un nuevo musthave e inicializa el resto de ficheros si no existen.</p>
           </div>
-          <button onclick="executePkgSync('-s')" class="btn-exec mt-4 w-full py-2 px-3 bg-purple-600 hover:bg-purple-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition shadow">
-            <i class="fa-solid fa-vial"></i> Simulación con Puppet (-s)
+          <button onclick="executePkgSync('-b')" class="btn-exec mt-3 w-full py-2 px-2 bg-teal-600 hover:bg-teal-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition shadow">
+            <i class="fa-solid fa-play text-[10px]"></i> Crear Ficheros (-b)
           </button>
         </div>
 
-        <!-- SIMULACIÓN SIN PUPPET (-sn) -->
-        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 hover:border-slate-700 transition flex flex-col justify-between">
+        <!-- FILA 2 -->
+        <!-- 6. Minimizar MustHave -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-3.5 hover:border-slate-700 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono bg-fuchsia-950 text-fuchsia-400 px-2 py-1 rounded border border-fuchsia-800/50">pkgsync -sn</span>
-              <i class="fa-solid fa-bolt text-fuchsia-400 text-lg"></i>
+              <span class="text-[11px] font-mono bg-sky-950 text-sky-400 px-1.5 py-0.5 rounded border border-sky-800/50">musthave-minimize</span>
+              <i class="fa-solid fa-compress text-sky-400 text-base"></i>
             </div>
-            <h3 class="font-bold text-slate-100">Simulación (sin Puppet)</h3>
-            <p class="text-xs text-slate-400 mt-1">Simula la ejecución de pkgsync omitiendo la sincronización previa de Puppet.</p>
+            <h3 class="font-bold text-sm text-slate-100">Minimizar MustHave</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Optimiza y reduce dependencias redundantes en las listas musthave.</p>
           </div>
-          <button onclick="executePkgSync('-sn')" class="btn-exec mt-4 w-full py-2 px-3 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition shadow">
-            <i class="fa-solid fa-bolt-lightning"></i> Simulación sin Puppet (-sn)
+          <button onclick="executePkgSync('musthave-minimize')" class="btn-exec mt-3 w-full py-2 px-2 bg-sky-600 hover:bg-sky-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition shadow">
+            <i class="fa-solid fa-play text-[10px]"></i> Minimizar MustHave
           </button>
         </div>
 
-        <!-- OPCIÓN: EJECUCIÓN REAL SIN SIMULACIÓN (pkgsync) -->
-        <div class="bg-slate-900 rounded-xl border border-rose-900/50 p-4 hover:border-rose-600 transition flex flex-col justify-between bg-gradient-to-b from-rose-950/20 to-slate-900">
+        <!-- 7. Simulación con Puppet (-s) -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-3.5 hover:border-slate-700 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono bg-rose-950 text-rose-300 px-2 py-1 rounded border border-rose-800/50">pkgsync</span>
-              <i class="fa-solid fa-arrows-rotate text-rose-400 text-lg"></i>
+              <span class="text-[11px] font-mono bg-purple-950 text-purple-400 px-1.5 py-0.5 rounded border border-purple-800/50">pkgsync -s</span>
+              <i class="fa-solid fa-flask text-purple-400 text-base"></i>
             </div>
-            <h3 class="font-bold text-slate-100">Ejecución Real (Sincronizar)</h3>
-            <p class="text-xs text-slate-400 mt-1">Ejecuta la sincronización real en el sistema aplicando cambios de instalación y desinstalación de paquetes.</p>
+            <h3 class="font-bold text-sm text-slate-100">Simulación (Puppet)</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Sincroniza vía Puppet y simula cambios sin alterar el sistema.</p>
           </div>
-          <button onclick="executePkgSync('')" class="btn-exec mt-4 w-full py-2 px-3 bg-rose-600 hover:bg-rose-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition shadow">
-            <i class="fa-solid fa-play"></i> Ejecutar PkgSync (Real)
+          <button onclick="executePkgSync('-s')" class="btn-exec mt-3 w-full py-2 px-2 bg-purple-600 hover:bg-purple-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition shadow">
+            <i class="fa-solid fa-vial text-[10px]"></i> Simular (-s)
           </button>
         </div>
 
-        <!-- LIMPIEZA Y RESPALDAR CONFIGURACIÓN ZIP (-tr) -->
-        <div class="bg-gradient-to-b from-amber-950/40 via-amber-900/20 to-slate-900 rounded-xl border border-amber-500/50 hover:border-amber-400 p-4 transition shadow-lg flex flex-col justify-between">
+        <!-- 8. Simulación sin Puppet (-sn) -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-3.5 hover:border-slate-700 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono bg-amber-950 text-amber-300 px-2 py-1 rounded border border-amber-700/60 font-bold">pkgsync -tr</span>
-              <i class="fa-solid fa-box-archive text-amber-400 text-xl animate-pulse"></i>
+              <span class="text-[11px] font-mono bg-fuchsia-950 text-fuchsia-400 px-1.5 py-0.5 rounded border border-fuchsia-800/50">pkgsync -sn</span>
+              <i class="fa-solid fa-bolt text-fuchsia-400 text-base"></i>
             </div>
-            <h3 class="font-bold text-amber-200">Limpieza y Backup ZIP</h3>
-            <p class="text-xs text-amber-300/80 mt-1">Elimina paquetes no existentes de los ficheros de listas y los descarga en un archivo zip</p>
+            <h3 class="font-bold text-sm text-slate-100">Simulación (No Puppet)</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Simula la ejecución de pkgsync omitiendo la sincronización previa de Puppet.</p>
           </div>
-          <div class="mt-4 space-y-2">
-            <button onclick="executePkgSync('-tr')" class="btn-exec w-full py-2 px-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition shadow-lg">
-              <i class="fa-solid fa-play text-sm"></i> Ejecutar PkgSync (-tr)
+          <button onclick="executePkgSync('-sn')" class="btn-exec mt-3 w-full py-2 px-2 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition shadow">
+            <i class="fa-solid fa-bolt-lightning text-[10px]"></i> Simular (-sn)
+          </button>
+        </div>
+
+        <!-- 9. Ejecución Real (pkgsync) -->
+        <div class="bg-slate-900 rounded-xl border border-rose-900/50 p-3.5 hover:border-rose-600 transition flex flex-col justify-between bg-gradient-to-b from-rose-950/20 to-slate-900">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-mono bg-rose-950 text-rose-300 px-1.5 py-0.5 rounded border border-rose-800/50">pkgsync</span>
+              <i class="fa-solid fa-arrows-rotate text-rose-400 text-base"></i>
+            </div>
+            <h3 class="font-bold text-sm text-slate-100">Ejecución Real</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Sincronización real aplicando instalaciones y desinstalaciones.</p>
+          </div>
+          <button onclick="executePkgSync('')" class="btn-exec mt-3 w-full py-2 px-2 bg-rose-600 hover:bg-rose-500 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition shadow">
+            <i class="fa-solid fa-play text-[10px]"></i> Ejecutar Real
+          </button>
+        </div>
+
+        <!-- 10. Limpieza y Backup ZIP (-tr) -->
+        <div class="bg-gradient-to-b from-amber-950/40 via-amber-900/20 to-slate-900 rounded-xl border border-amber-500/50 hover:border-amber-400 p-3.5 transition shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-mono bg-amber-950 text-amber-300 px-1.5 py-0.5 rounded border border-amber-700/60 font-bold">pkgsync -tr</span>
+              <i class="fa-solid fa-box-archive text-amber-400 text-base animate-pulse"></i>
+            </div>
+            <h3 class="font-bold text-sm text-amber-200">Limpieza y Backup</h3>
+            <p class="text-[11px] text-amber-300/80 mt-1 leading-snug">Elimina paquetes inexistentes y los descarga en un ZIP.</p>
+          </div>
+          <div class="mt-3 space-y-1.5">
+            <button onclick="executePkgSync('-tr')" class="btn-exec w-full py-1.5 px-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-lg flex items-center justify-center gap-1 transition shadow-lg">
+              <i class="fa-solid fa-play text-[10px]"></i> Ejecutar (-tr)
             </button>
-            <button onclick="triggerBackupDownload()" class="w-full py-1.5 px-3 bg-slate-800 hover:bg-slate-700 text-amber-300 font-medium text-xs rounded-lg flex items-center justify-center gap-2 transition border border-amber-500/30">
-              <i class="fa-solid fa-download text-xs"></i> Descargar ZIP
+            <button onclick="triggerBackupDownload()" class="w-full py-1 px-2 bg-slate-800 hover:bg-slate-700 text-amber-300 font-medium text-[11px] rounded-lg flex items-center justify-center gap-1 transition border border-amber-500/30">
+              <i class="fa-solid fa-download text-[10px]"></i> ZIP
             </button>
           </div>
         </div>
@@ -553,6 +590,13 @@
         return;
       }
 
+      if (new_password.length < 12) {
+        alertBox.className = "text-xs px-3 py-2 rounded-lg bg-rose-950 text-rose-300 border border-rose-800";
+        alertBox.innerText = "La nueva contraseña debe tener al menos 12 caracteres.";
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
       if (isConnectedToBackend) {
         try {
           const res = await fetch('/api/change-password', {
@@ -686,7 +730,7 @@
       }
 
       setExecButtonsDisabled(true);
-      const cmdLabel = flag ? `$ pkgsync ${flag}` : `$ pkgsync`;
+      const cmdLabel = flag === 'musthave-minimize' ? `$ musthave-minimize` : (flag ? `$ pkgsync ${flag}` : `$ pkgsync`);
       appendTerminal(cmdLabel, 'command');
 
       if (isConnectedToBackend) {
@@ -734,6 +778,20 @@
             `Sincronización de limpieza completada.`,
             `[Simulación] Limpieza realizada con éxito.`
           ];
+        } else if (flag === '-b') {
+          simulatedLines = [
+            `Iniciando creación de listas base (pkgsync -b)...`,
+            `Generando /etc/pkgsync/musthave a partir de paquetes instalados...`,
+            `Creando ficheros de listas faltantes en /etc/pkgsync/...`,
+            `[Simulación] Ficheros iniciales generados correctamente.`
+          ];
+        } else if (flag === 'musthave-minimize') {
+          simulatedLines = [
+            `Iniciando ejecución de musthave-minimize...`,
+            `Analizando dependencias de paquetes en musthave...`,
+            `Eliminando entradas redundantes...`,
+            `[Simulación] Minimización de lista musthave completada con éxito.`
+          ];
         } else if (flag === '') {
           simulatedLines = [
             `Iniciando ejecución REAL de pkgsync (sin simulación)...`,
@@ -760,7 +818,7 @@
             idx++;
           } else {
             clearInterval(interval);
-            virtualLogs['/var/log/pkgsync/removefromlists.log'] += `[${new Date().toISOString()}] EJECUCIÓN SIMULADA: pkgsync ${flag}\n`;
+            virtualLogs['/var/log/pkgsync/removefromlists.log'] += `[${new Date().toISOString()}] EJECUCIÓN SIMULADA: ${flag === 'musthave-minimize' ? 'musthave-minimize' : 'pkgsync ' + flag}\n`;
             setExecButtonsDisabled(false);
           }
         }, 400);
@@ -941,13 +999,30 @@
 
         const deletable = isDeletable(path);
 
-        item.innerHTML = `
-          <div class="flex items-center gap-2 overflow-hidden truncate" onclick="selectFileForEditing('${path}')">
-            <i class="fa-solid ${icon}"></i>
-            <span class="truncate">${path}</span>
-          </div>
-          ${deletable ? `<button onclick="deleteFragmentFile('${path}')" title="Eliminar fichero" class="text-rose-400 hover:text-rose-300 text-xs px-1"><i class="fa-solid fa-trash"></i></button>` : ''}
-        `;
+        const openButton = document.createElement('button');
+        openButton.type = 'button';
+        openButton.className = 'flex items-center gap-2 overflow-hidden truncate text-left';
+        openButton.addEventListener('click', () => selectFileForEditing(path));
+
+        const iconElement = document.createElement('i');
+        iconElement.className = `fa-solid ${icon}`;
+        const pathLabel = document.createElement('span');
+        pathLabel.className = 'truncate';
+        pathLabel.innerText = path;
+        openButton.append(iconElement, pathLabel);
+        item.appendChild(openButton);
+
+        if (deletable) {
+          const deleteButton = document.createElement('button');
+          deleteButton.type = 'button';
+          deleteButton.title = 'Eliminar fichero';
+          deleteButton.className = 'text-rose-400 hover:text-rose-300 text-xs px-1';
+          deleteButton.addEventListener('click', () => deleteFragmentFile(path));
+          const deleteIcon = document.createElement('i');
+          deleteIcon.className = 'fa-solid fa-trash';
+          deleteButton.appendChild(deleteIcon);
+          item.appendChild(deleteButton);
+        }
         tree.appendChild(item);
       });
     }
@@ -1053,11 +1128,11 @@
     async function createFragmentFile() {
       const dir = document.getElementById('newFragDir').value;
       const name = document.getElementById('newFragName').value.trim();
-      if (!name) {
-        alert('Introduce un nombre válido para el fichero fragmento.');
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)) {
+        alert('Usa solo letras, números, puntos, guiones y guiones bajos, comenzando por una letra o número.');
         return;
       }
-      if (name.endsWith('.all') || name === 'users.json') {
+      if (name.endsWith('.all') || ['users.json', 'secret_key', 'initial-password'].includes(name)) {
         alert('Nombre de archivo reservado o no permitido.');
         return;
       }
@@ -1072,6 +1147,11 @@
           });
           if (res.status === 401) {
             window.location.href = '/login';
+            return;
+          }
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            alert(`Error creando fichero: ${data.error || 'Respuesta no válida del servidor'}`);
             return;
           }
           await loadFilesFromBackend();
