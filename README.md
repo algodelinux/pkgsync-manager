@@ -24,12 +24,12 @@ La aplicación escucha en `http://127.0.0.1:5000`. No debe exponerse directament
 
 ## Configuración
 
-- `/etc/default/pkgsync`: habilitación y rutas principales de PkgSync.
+- `/etc/default/pkgsync`: habilitación y rutas principales de PkgSync, gestionadas por el paquete `pkgsync`.
 - `/etc/pkgsync/users.json`: hashes de contraseñas, con permisos `0600`.
 - `/etc/pkgsync/.secret_key`: clave de sesiones generada aleatoriamente, con permisos `0600`.
 - `/var/log/pkgsync/`: registros de PkgSync.
 
-La instalación nueva deja `ENABLE="no"`. Los archivos de usuarios y la clave de sesión no se pueden leer, modificar, eliminar ni incluir en las copias desde la interfaz web.
+`pkgsync-manager` no incluye una copia de `/etc/default/pkgsync` en su `.deb`. Los archivos de usuarios y la clave de sesión no se pueden leer, modificar, eliminar ni incluir en las copias desde la interfaz web.
 
 La interfaz carga Tailwind CSS, Font Awesome y JSZip desde sus CDN públicos; en un equipo sin acceso a esos servicios, la presentación y las copias simuladas pueden no estar disponibles. Para una red aislada deben servirse copias locales de esos recursos.
 

@@ -1,3 +1,0 @@
-ENABLE="no"
-PKGSYNC_MUSTHAVE="/etc/pkgsync/musthave"
-LOGFILE="/var/log/pkgsync/removefromlists.log"
