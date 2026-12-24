@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PkgSync Web App v2.23 Gunicorn Edition - Servidor Backend Flask
+PkgSync Web App v2.23.1 Gunicorn Edition - Servidor Backend Flask
 - Diseñado para ejecutarse vía WSGI (Gunicorn)
 - Persistencia real de credenciales en /etc/pkgsync/users.json
 - Escucha en loopback en producción
@@ -392,7 +392,7 @@ def status():
     return jsonify({
         'status': 'online',
         'mode': 'gunicorn_production',
-        'version': '2.23',
+        'version': '2.23.1',
         'user': session.get('user', 'admin'),
         'config_dir': CONFIG_DIR,
         'default_conf': DEFAULT_CONF,
@@ -732,7 +732,7 @@ def backup_download():
 
 if __name__ == '__main__':
     print('==================================================')
-    print(' PkgSync Web Server v2.23 Gunicorn Edition')
+    print(' PkgSync Web Server v2.23.1 Gunicorn Edition')
     print(' Modo de desarrollo: flask run o python3 app.py')
     print(' Para producción usa: gunicorn -w 3 -b 127.0.0.1:5000 wsgi:app')
     print('==================================================')

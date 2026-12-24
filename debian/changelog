@@ -1,3 +1,10 @@
+pkgsync-manager (2.23.1-1~noble1) noble; urgency=medium
+
+  * Bump upstream version to 2.23.1.
+  * Stop shipping /etc/default/pkgsync; it is managed by pkgsync.
+
+ -- AlgoDeLinux <algodelinux@users.noreply.github.com>  Thu, 24 Dec 2026 11:57:22 +0000
+
 pkgsync-manager (2.23-1~noble1) noble; urgency=medium
 
   * Review and harden web configuration endpoints.
